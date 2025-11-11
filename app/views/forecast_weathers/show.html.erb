@@ -1,0 +1,31 @@
+<h1>Forecast Result</h1>
+
+<p>
+  <strong>Address:</strong>
+  <%= @forecast_weather.address %>
+</p>
+
+<p>
+  <strong>Zipcode:</strong>
+  <%= @forecast_weather.zipcode %>
+</p>
+
+<p>
+  <% if @from_cache %>
+    <span style="color: green; font-weight: bold;">Result pulled from cache</span>
+  <% else %>
+    <span style="color: blue; font-weight: bold;">Fresh Forecast</span>
+  <% end %>
+</p>
+<pre><%= @forecast_data.inspect %></pre>
+<% if @forecast_data.present? %>
+  <h2>Current Weather</h2>
+  <p><strong>Temperature:</strong> <%= @forecast_data["temperature_c"] %> °C</p>
+  <p><strong>Low:</strong> <%= @forecast_data["temp_min_c"] %> °C</p>
+  <p><strong>High:</strong> <%= @forecast_data["temp_max_c"] %> °C</p>
+  <p><strong>Description:</strong> <%= @forecast_data["description"] %></p>
+<% else %>
+  <p>No forecast data available.</p>
+<% end %>
+
+<%= link_to "Back", new_forecast_weather_path %>

@@ -1,0 +1,16 @@
+<h1>Get Forecast</h1>
+
+<%= form_with model: @forecast_weather, url: forecast_weathers_path, local: true, data: { turbo: false } do |f| %>
+  <div>
+    <%= f.label :address, "Address or ZIP" %><br>
+    <%= f.text_field :address, size: 60 %>
+  </div>
+
+  <div style="margin-top: 10px">
+    <%= f.submit "Get Forecast" %>
+  </div>
+<% end %>
+
+<% if flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
